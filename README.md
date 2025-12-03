@@ -9,11 +9,25 @@ so i export the stl and wack off the holes in the slicer ... and this is sort of
 20251203 so how is slant3d doing this??  i thought a llm training on openscad code exporting stl a million times....  but no? ... the google console has gemini-pro3 preview and i restart w/ a series of prompts that almost do the same thing as gemini2.5 cli but different and a strange  solution.
 in a python3.12 venv  (cascadio has a python3.14 repo release)
 python -m pip install numpy-stl  gmsh trimesh cascadio
-and again 2 python scripts to convert a stl or step to a series of polygon mesh numbers
+and again 2 python scripts to convert a stl or step to a series of polygon mesh numbers in the scad file
 
 python .\step_to_parametricopenscad.py dwarf-3-tripod-plate.step geminiStep2parametricopenscad.scad
 Loading dwarf-3-tripod-plate.step...
 Processed object: dwarf_3_tripod_plate_v10 (12022 vertices)
 Successfully wrote geminiStep2parametricopenscad.scad
 
+but this time the prompts are:
 
+"how about a step file to openscad programming code defining hull,poly objects so that we can modify the shapes via parameters"
+
+"scale_dwarf_3_tripod_plate_v10=[1,1,1] gives a latitude of 41.7 degrees for a eq wedge; what is the scale factor for 33 degree latitude?"
+
+and now we got a header w/ 4 parmeters ... a lot of poly mesh numbers and then a bottom  boilerplate 
+ calling parameters/meshmodel polygondump/output and the scale factor is now [1,1,1]at 41.7 degrees to [1,1,1.372] for 33 degrees latitude
+
+
+ i pasted some of the chat into the scad  file for documentation but formatting is all messed up .. so just ask  any ai engine for the math
+ everyone skips over the ai slop  but the reasoning is interesting and the math is correct .. and my excuse is future  "model collapse" training on generated ai data
+
+
+ 
