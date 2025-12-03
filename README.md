@@ -4,3 +4,16 @@ than gemini tries to pip install pythonocc-core and completely fails because thi
 so that fails and then gemini reads a 2d profile of the stl and then ports that to openscad ... and gee whiz that works .. F6 gets me a wedge.
 but then the projection of that 2d profile on the 3d wedge has an odd hole artifact which i can't get rid of .. hull is suppose to fix the projection hole but that doesn't work either ... i finally just rotate the project outside the wedge...and i still don't understand why openscad script needs to import the 41degree stl file. as the dreaded openscad base object ..
 so i export the stl and wack off the holes in the slicer ... and this is sort of a 33 degree wedge for the dwarf3 w/ a 57.5mm base  .. a bit long because the coordinates centered at 0,0,0 instead of offset up ... so i shrink 400 down to 100 and that gets me 200?  Still i prefer openscad code that i can read rather than slicer scale/measure's .. but really slicer could of done this in 10 minutes .. instead of 2 days with gemini 50 api calls/ 300k tokens trying to install python conversion scripts that didn't work anyway.
+
+
+20251203 so how is slant3d doing this??  i thought a llm training on openscad code exporting stl a million times....  but no? ... the google console has gemini-pro3 preview and i restart w/ a series of prompts that almost do the same thing as gemini2.5 cli but different and a strange  solution.
+in a python3.12 venv  (cascadio has a python3.14 repo release)
+python -m pip install numpy-stl  gmsh trimesh cascadio
+and again 2 python scripts to convert a stl or step to a series of polygon mesh numbers
+
+python .\step_to_parametricopenscad.py dwarf-3-tripod-plate.step geminiStep2parametricopenscad.scad
+Loading dwarf-3-tripod-plate.step...
+Processed object: dwarf_3_tripod_plate_v10 (12022 vertices)
+Successfully wrote geminiStep2parametricopenscad.scad
+
+
